@@ -1,0 +1,53 @@
+{
+  "name": "desktop_app",
+  "version": "1.0.0",
+  "description": "",
+  "author": "",
+  "license": "ISC",
+
+  "main": "electron/main.js",
+
+  "scripts": {
+    "start": "npm run dev",
+
+    "dev:ui": "cd renderer && npm run dev",
+    "dev:electron": "wait-on http://localhost:5173 && electronmon ./electron/main.js",
+    "dev": "concurrently \"npm run dev:ui\" \"npm run dev:electron\"",
+
+    "build:ui": "cd renderer && npm run build",
+    "build": "npm run build:ui",
+
+    "pack": "npm run build:ui && electron-builder --dir",
+    "dist": "npm run build:ui && electron-builder"
+  },
+
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^36.4.0",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1",
+    "electronmon": "^2.0.3",
+    "wait-on": "^8.0.3"
+  },
+
+  "dependencies": {
+    "@flaticon/flaticon-uicons": "^3.3.1"
+  },
+
+  "build": {
+    "appId": "com.wap.desktopapp",
+    "productName": "WAP Project Manager",
+
+    "files": [
+      "electron/**/*",
+      "renderer/dist/**/*",
+      "package.json"
+    ],
+
+    "asar": true,
+
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
